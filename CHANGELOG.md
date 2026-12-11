@@ -1,12 +1,29 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/comments-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.1-alpha - 2026-12-11
+
+### Security
+
+- Requires Symfony UX 3.9 (`symfony/ux-twig-component`), for its hardening of the requests the components answer;
+  earlier versions are no longer accepted.
+
+### Changed
+
+- Requires the latest minor of each dependency (`doctrine/orm` 3.8, `doctrine/dbal` 4.6, `symfony/service-contracts`
+  3.8), and of each development requirement (`doctrine/doctrine-bundle` 3.4, `twig/twig` 3.31,
+  `symfony/ux-twig-component` 3.8, `phil/ux-kit` 0.5, …).
+- The development requirements take `twig/twig` 3.31.1 or later, which fixes the advisories of its sandbox published on
+  2026-11-24.
+
 ## 0.3.0-alpha - 2026-11-18
 
-The next version is 0.3.0-alpha: the subjects, authors and identifiers of the threads and comments compare byte by
+The subjects, authors and identifiers of the threads and comments compare byte by
 byte on MySQL and MariaDB. See [Upgrading from 0.2](doc/installation.md#upgrading-from-02).
 
 ### Added
