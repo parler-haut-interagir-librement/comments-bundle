@@ -27,7 +27,7 @@
         "doctrine/dbal": "^4.6",
         "doctrine/orm": "^3.8",
         "phil/resource": "^0.1@dev",
-        "phil/ujo": "^0.2@dev",
+        "phil/ujo": "^0.3@dev",
         "psr/clock": "^1.0",
         "psr/event-dispatcher": "^1.0",
         "symfony/config": "^8.2",
@@ -39,7 +39,7 @@
     },
     "require-dev": {
         "doctrine/doctrine-bundle": "^3.4",
-        "phil/ux-kit": ">=0.5.0-alpha <1.0",
+        "phil/ux-kit-bundle": ">=0.5.0-alpha <1.0",
         "phpunit/phpunit": "^13.4",
         "psr/log": "^3.0",
         "symfony/asset-mapper": "^8.2",
@@ -54,13 +54,16 @@
         "symfony/translation": "^8.2",
         "symfony/translation-contracts": "^3.8",
         "symfony/twig-bundle": "^8.2",
-        "symfony/ux-twig-component": "^3.9",
+        "symfony/ux-twig-component": "^3.9.1",
         "twig/twig": "^3.31.1"
+    },
+    "conflict": {
+        "symfony/routing": "<8.2.2"
     },
     "suggest": {
         "phil/block-editor-bundle": "For the block editor whose selection the controller comments on",
         "phil/mentions-bundle": "For the @ autocomplete on the text areas of the panel, and the mentions of comments",
-        "phil/ux-kit": "For the recipes the comments on a whole page draw — Alert, Badge, Button, Card, Field, Textarea —, through the Symfony UX Toolkit",
+        "phil/ux-kit-bundle": "For the recipes the comments on a whole page draw — Alert, Badge, Button, Card, Field, Textarea —, through the Symfony UX Toolkit",
         "symfony/asset-mapper": "To serve the controller and its stylesheet without a build step",
         "symfony/routing": "For the endpoints, and their URLs given to the controller",
         "symfony/stimulus-bundle": "For the comments controller",

@@ -1,5 +1,7 @@
 # phil/comments-bundle
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/comments-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/comments-bundle)
+
 **Comments on a page, and on passages of a text that they follow as it changes, with suggested replacements.**
 
 phil/comments-bundle lets readers discuss the words of a document where they stand. A reader selects a passage — in a
@@ -99,7 +101,7 @@ $comments->reanchorDocument(ResourceReference::of('article', '42'), $document);
 
 ## Requirements
 
-PHP 8.5 or later, Symfony 8.2, Doctrine ORM 3, `phil/resource` and `phil/ujo`. For the controller, Stimulus 3 and
+PHP 8.5 or later, Symfony 8.2.2, Doctrine ORM 3, `phil/resource` and `phil/ujo`. For the controller, Stimulus 3 and
 `phil/block-editor-bundle`. For the comments on the page drawn by the server, Symfony UX Twig Component 3.7 and the
 recipes of the PHIL UX kit.
 

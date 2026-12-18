@@ -1,9 +1,9 @@
-<!-- phil-dev source-sha256=607b51854efea4ade79a252aae3f26c1550ac0b66bbe1b8b0fcdd3b7c22681bb -->
+<!-- phil-dev source-sha256=c1c2570a649cff6b8f3f4e2edb77606314f42abedcce52ff16104b7c27f079be -->
 # Installation
 
 ## Prérequis
 
-PHP 8.5 ou plus récent avec `mbstring`, Symfony 8.2 avec FrameworkBundle et sa protection CSRF
+PHP 8.5 ou plus récent avec `mbstring`, Symfony 8.2.2 avec FrameworkBundle et sa protection CSRF
 (`symfony/security-csrf`), DoctrineBundle avec ORM 3, un service `clock` (`symfony/clock`), `phil/resource` et
 `phil/ujo`. Dans le navigateur, Stimulus 3 servi par `symfony/stimulus-bundle` et AssetMapper, et l'éditeur par blocs
 de `phil/block-editor-bundle`. Le surlignage des passages dans l'éditeur utilise la CSS Custom Highlight API, que les
@@ -161,12 +161,12 @@ Les commentaires sur une page dessinés par le serveur utilisent des recettes du
 l'application par le Symfony UX Toolkit ; rien n'est rendu depuis `vendor/` :
 
 ```sh
-php bin/console ux:install alert --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install badge --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install button --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install card --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install field --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install textarea --kit=github.com/parler-haut-interagir-librement/ux-kit
+php bin/console ux:install alert --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install badge --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install button --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install card --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install field --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install textarea --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 ```
 
 Elles ont les noms, les props et les blocs du kit Shadcn du Toolkit : un site sur Tailwind les installe donc à partir de

@@ -1,5 +1,7 @@
-<!-- phil-dev source-sha256=527db29b309b0de3f591979d86238511157e8200a6b42e758b33b9e5d7f331fd -->
+<!-- phil-dev source-sha256=8213138e7cfab7750e9f43afc5d1662b9376acddf91f3cf573094baef8e13d9d -->
 # phil/comments-bundle
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/comments-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/comments-bundle)
 
 **Des commentaires sur une page, et sur des passages d'un texte qu'ils suivent quand il change, avec des remplacements suggérés.**
 
@@ -102,7 +104,7 @@ $comments->reanchorDocument(ResourceReference::of('article', '42'), $document);
 
 ## Prérequis
 
-PHP 8.5 ou plus récent, Symfony 8.2, Doctrine ORM 3, `phil/resource` et `phil/ujo`. Pour le contrôleur, Stimulus 3
+PHP 8.5 ou plus récent, Symfony 8.2.2, Doctrine ORM 3, `phil/resource` et `phil/ujo`. Pour le contrôleur, Stimulus 3
 et `phil/block-editor-bundle`. Pour les commentaires sur la page dessinés par le serveur, Symfony UX Twig Component 3.7
 et les recettes du kit PHIL UX.
 
