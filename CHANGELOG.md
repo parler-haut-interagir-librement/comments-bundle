@@ -6,6 +6,27 @@ All notable changes to `phil/comments-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.4.0-alpha - 2026-12-22
+
+### Added
+
+- `user_blocks` names the `UserBlocks` service of `phil/user-blocks`: a member no longer replies in a thread opened by
+  a member who blocks them, or whom they block, refused like any other refusal of the policy. The port is
+  `Application\Interactions`, every reply allowed by `AllInteractions` without it.
+
+### Changed
+
+- The delete button takes the `danger` variant of the new Button of `phil/ux-kit-bundle`, which replaces
+  `destructive`; the notice asking to sign in, rendered with the page, no longer has a live role.
+- A test holds the threads of a page to their number of queries, so that no query is added for each row. The
+  development requirements take `phil/dev-tools`, whose `QueryBudget` counts them.
+
+### Security
+
+- Refuses `twig/twig` before 3.32.1 when installed: the security release of Twig of 2026-12-21 fixes the advisories on
+  the earlier versions, which are no longer accepted. The advisories fixed: `CVE-2026-156287` (high), `CVE-2026-156288`,
+  `CVE-2026-156285` and `CVE-2026-156286`.
+
 ## 0.3.3-alpha - 2026-12-18
 
 ### Changed

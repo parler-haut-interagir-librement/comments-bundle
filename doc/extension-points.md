@@ -38,6 +38,18 @@ the endpoints show references.
 |---|---|
 | `name(ResourceReference $author): ?string` | The name shown, or `null` when unknown |
 
+### Blocks between members
+
+`Phil\CommentsBundle\Application\Interactions` — whether a member may reply in a thread another opened, asked by
+`Comments::reply()` after the policy. `user_blocks` names the `UserBlocks` service of `phil/user-blocks`, read through
+`UserBlocksInteractions`: a block by either member refuses the reply with a `CommentRefused` that reads like any other,
+so the member is not told a block exists; a mute or an ignore lets it through. The member is named there by the
+identifier of their reference, `42` for `user:42`. Without `user_blocks`, `AllInteractions` allows every reply.
+
+| Method | Contract |
+|---|---|
+| `mayReply(ResourceReference $actor, ResourceReference $recipient): bool` | Whether the actor replies in a thread the recipient opened |
+
 ## Repositories
 
 `ThreadRepository` and `CommentRepository` are public aliases of the stores `store` chooses — Doctrine, or memory for
@@ -75,7 +87,7 @@ public function __invoke(CommentWritten $event): void
 
 | Point | How |
 |---|---|
-| The recipes | Installed by the Symfony UX Toolkit from the PHIL UX kit or the Shadcn kit; their subdirectory read from `ux_toolkit`, or `kit_subdirectory` |
+| The recipes | Installed by the Symfony UX Toolkit from the PHIL UX kit; their subdirectory read from `ux_toolkit`, or `kit_subdirectory` |
 | The page of a stopped form | `templates/bundles/PhilCommentsBundle/stopped.html.twig`, given `message`, `back` and `body` |
 | The labels | The translation domain `phil_comments`, keys `page.*` |
 | The section | Its `id`, `phil-comments-page`, the fragment a form comes back to; the component's attributes are added to the `<section>` |

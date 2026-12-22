@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=437649fb54a8c78e7d102aa01aa9351ae126e12fd2389dfadb5e945fcc1840e5 -->
+<!-- phil-dev source-sha256=d92dfae4d4cd2f9c3eaa579668e60007b678a8e4c7a7279aa8f4e4e48ab836bf -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,27 @@
 Tous les changements notables de `phil/comments-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.0-alpha - 2026-12-22
+
+### Ajouté
+
+- `user_blocks` nomme le service `UserBlocks` de `phil/user-blocks` : un membre ne répond plus dans le fil d'un membre
+  qui le bloque, ou qu'il bloque, refusé comme tout autre refus de la politique. Le port est `Application\Interactions`,
+  toutes les réponses permises par `AllInteractions` sans lui.
+
+### Modifié
+
+- Le bouton de suppression prend la variante `danger` du nouveau Button de `phil/ux-kit-bundle`, qui remplace
+  `destructive` ; l'avis qui invite à se connecter, rendu avec la page, n'a plus de rôle live.
+- Un test tient les fils d'une page à leur nombre de requêtes, afin qu'aucune requête ne s'ajoute pour chaque ligne.
+  Les dépendances de développement prennent `phil/dev-tools`, dont `QueryBudget` les compte.
+
+### Sécurité
+
+- Refuse `twig/twig` avant la 3.32.1 quand il est installé : la version de sécurité de Twig du 2026-12-21 corrige les
+  avis sur les versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé),
+  `CVE-2026-156288`, `CVE-2026-156285` et `CVE-2026-156286`.
 
 ## 0.3.3-alpha - 2026-12-18
 

@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=26cf32a2cbf82c91d248e9f921b7f26d5d0b98835282b1e85eb6927afe33f5e4 -->
+<!-- phil-dev source-sha256=f89c9df31eeae0a075dda28a8dc38758e9f0a61cbddd8fc61f6a47f50dab199e -->
 # Points d'extension
 
 Ce qu'une application implémente, configure ou utilise. Les auteurs et les sujets sont des références de
@@ -39,6 +39,19 @@ les points de terminaison affichent des références.
 |---|---|
 | `name(ResourceReference $author): ?string` | Le nom affiché, ou `null` quand il est inconnu |
 
+### Blocages entre membres
+
+`Phil\CommentsBundle\Application\Interactions` — si un membre peut répondre dans un fil qu'un autre a ouvert, demandé
+par `Comments::reply()` après la politique. `user_blocks` nomme le service `UserBlocks` de `phil/user-blocks`, lu par
+`UserBlocksInteractions` : un blocage par l'un ou l'autre membre refuse la réponse par une `CommentRefused` qui se lit
+comme toute autre, de sorte que le membre n'apprend pas qu'un blocage existe ; une sourdine ou un masquage la laisse
+passer. Le membre y est nommé par l'identifiant de sa référence, `42` pour `user:42`. Sans `user_blocks`,
+`AllInteractions` permet toutes les réponses.
+
+| Méthode | Contrat |
+|---|---|
+| `mayReply(ResourceReference $actor, ResourceReference $recipient): bool` | Si l'acteur répond dans un fil que le destinataire a ouvert |
+
 ## Les dépôts
 
 `ThreadRepository` et `CommentRepository` sont des alias publics des stockages que choisit `store` — Doctrine, ou la
@@ -76,7 +89,7 @@ public function __invoke(CommentWritten $event): void
 
 | Point | Comment |
 |---|---|
-| Les recettes | Installées par le Symfony UX Toolkit à partir du kit PHIL UX ou du kit Shadcn ; leur sous-répertoire est lu dans `ux_toolkit`, ou dans `kit_subdirectory` |
+| Les recettes | Installées par le Symfony UX Toolkit à partir du kit PHIL UX ; leur sous-répertoire est lu dans `ux_toolkit`, ou dans `kit_subdirectory` |
 | La page d'un formulaire arrêté | `templates/bundles/PhilCommentsBundle/stopped.html.twig`, qui reçoit `message`, `back` et `body` |
 | Les libellés | Le domaine de traduction `phil_comments`, clés `page.*` |
 | La section | Son `id`, `phil-comments-page`, le fragment où revient un formulaire ; les attributs du composant sont ajoutés à la `<section>` |
