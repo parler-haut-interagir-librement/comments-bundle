@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=515343eba6de1de319a4986be8e26b7d02697c2ef0c31bc6e295f207176c4af0 -->
+<!-- phil-dev source-sha256=a1c459a9bbf038811dab7086db7e71a2a70e73e9b86af137249270090672c393 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,38 @@
 Tous les changements notables de `phil/comments-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.5.0-alpha - 2027-01-01
+
+**À la mise à niveau** : exécutez la migration que le prochain `doctrine:migrations:diff` écrit, qui ajoute `edited_by`
+et le numéro du texte aux commentaires, ainsi que la table `phil_record_version` ; chaque ligne est gardée. Voir
+[Mise à niveau depuis 0.4](doc/fr/installation.md#mise-à-niveau-depuis-04).
+
+### Ajouté
+
+- Chaque modification d'un commentaire garde le texte qu'elle remplace, avec son auteur et sa date ; il était perdu,
+  seule la date de la modification restait. `Comments::history()` et le point d'accès
+  `GET /comments/{comment}/history` donnent les anciens textes à l'auteur et aux modérateurs seulement.
+- Une correction de l'auteur dans les cinq minutes, avant que quelqu'un d'autre ait commenté, ne laisse ni ancien texte
+  ni mention de modification ; `correction_seconds` règle la durée.
+- `Comment::editedBy()` nomme qui a changé le texte la dernière fois.
+- `MemberComments` exporte ce qu'un membre a écrit, anciens textes compris, et le cède à `stand_in` quand son compte est
+  effacé ; `privacy: true` enregistre `CommentsPrivacy`, qui répond aux demandes d'effacement et d'accès de
+  `phil/privacy-bundle`. Les commentaires manquaient aux deux.
+
+### Modifié
+
+- **Rupture** : `Comment::edit()` prend qui modifie, et dit si le texte a changé. Un `CommentRepository` de
+  l'application ajoute `edit()`, `formerTexts()`, `by()` et `reassign()`, et supprime les anciens textes dans
+  `remove()` ; un `ThreadRepository` ajoute `by()` et `reassign()`.
+- Requiert `phil/doctrine-behaviours`, dont les versions portent les anciens textes.
+
+### Corrigé
+
+- La feuille de style lisait trois jetons que `phil/ux-css` ne déclare pas : elle gardait ses propres couleurs,
+  quelles que soient celles du site. Elle lit ceux qui sont déclarés : `--phil-color-brand-fill-loud` pour l'accent,
+  `--phil-color-warning-fill-quiet` pour le texte commenté et `--phil-color-warning-border-quiet` pour celui du fil
+  ouvert.
 
 ## 0.4.1-alpha - 2026-12-26
 
